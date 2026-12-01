@@ -88,13 +88,13 @@ class PartitionEqualSubsetSum {
         boolean[] dp = new boolean[target + 1];
         dp[0] = true;
 
-        for (int num : nums) {
+       for (int num : nums) {
             for (int w = target; w >= num; w--) {
                 if (dp[w - num]) {
                     dp[w] = true;
                 }
             }
-        }
+        } 
 
         return dp[target];
     }

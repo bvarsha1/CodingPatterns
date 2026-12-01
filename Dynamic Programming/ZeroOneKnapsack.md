@@ -76,14 +76,14 @@ class FindMaxKnapsackProfit {
         int[][] dp = new int[weights.length + 1][capacity + 1];
 
         for(int i = 1; i <= weights.length; i++) {
-        for(int j = 1; j <= capacity; j++) {
-            int inc = 0, exc = 0;
-            if(j - weights[i - 1] >= 0) {
-            inc = values[i - 1] + dp[i - 1][j - weights[i - 1]];
+            for(int j = 1; j <= capacity; j++) {
+                int inc = 0, exc = 0;
+                if(j - weights[i - 1] >= 0) {
+                    inc = values[i - 1] + dp[i - 1][j - weights[i - 1]];
+                }
+                exc = dp[i - 1][j];
+                dp[i][j] = Math.max(inc, exc);
             }
-            exc = dp[i - 1][j];
-            dp[i][j] = Math.max(inc, exc);
-        }
         }
         
         return dp[weights.length][capacity];
